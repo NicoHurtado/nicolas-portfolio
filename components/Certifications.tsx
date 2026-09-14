@@ -72,7 +72,7 @@ export default function Certifications() {
                         ↗
                       </span>
                     </span>
-                    <span className="mt-1.5 block font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+                    <span className="mt-1.5 block font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
                       {item.provider} · {item.year} · {group.kind}
                     </span>
                   </span>
@@ -90,7 +90,7 @@ export default function Certifications() {
             All certificates
           </h3>
           <span className="h-px flex-1 bg-line" />
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+          <span className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
             {shown.length} shown
           </span>
         </div>
@@ -98,7 +98,7 @@ export default function Certifications() {
 
       <Reveal className="mt-6">
         <div className="flex items-center gap-x-3 gap-y-3 overflow-x-auto rounded-2xl border border-line bg-surface/60 p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:px-4">
-          <span className="shrink-0 pl-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+          <span className="shrink-0 pl-1 font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
             Filter
           </span>
           {(["All", ...certCategories] as const).map((cat) => {
@@ -112,14 +112,14 @@ export default function Certifications() {
                 key={cat}
                 onClick={() => setActive(cat)}
                 aria-pressed={isActive}
-                className={`shrink-0 rounded-full border px-3.5 py-2 font-mono text-[10.5px] uppercase tracking-[0.1em] transition-all duration-300 sm:px-4 sm:text-[11px] ${
+                className={`shrink-0 rounded-full border px-3.5 py-2 font-mono text-[11.5px] uppercase tracking-[0.1em] transition-all duration-300 sm:px-4 sm:text-[11px] ${
                   isActive
                     ? "border-ink bg-ink text-paper shadow-[0_8px_18px_-10px_rgba(16,16,16,0.6)]"
                     : "border-line bg-paper text-ink hover:-translate-y-px hover:border-ink"
                 }`}
               >
                 {cat}{" "}
-                <span className={isActive ? "opacity-60" : "text-faint"}>
+                <span className={isActive ? "opacity-70" : "text-muted"}>
                   {count}
                 </span>
               </button>
@@ -144,9 +144,9 @@ export default function Certifications() {
               <p className="hidden truncate text-sm text-muted md:block">
                 {cert.topics}
               </p>
-              <p className="col-start-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-body sm:col-start-auto sm:justify-end sm:text-[11px] sm:tracking-[0.12em]">
+              <p className="col-start-2 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-body sm:col-start-auto sm:justify-end sm:text-[11px] sm:tracking-[0.12em]">
                 <span className="truncate">{cert.provider}</span>
-                <span className="shrink-0 text-faint">· {cert.year}</span>
+                <span className="shrink-0 text-muted">· {cert.year}</span>
                 <span className="shrink-0 text-faint transition-all duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent">
                   ↗
                 </span>

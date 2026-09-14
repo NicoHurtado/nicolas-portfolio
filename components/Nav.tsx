@@ -35,18 +35,18 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-soft ${
-        scrolled || open
-          ? "border-b border-line bg-paper/90 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
-      }`}
-    >
-      <div className="shell flex h-14 items-center justify-between sm:h-16">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <div
+        className={`mx-auto flex h-14 w-full max-w-content items-center justify-between rounded-full border pl-4 pr-2 transition-all duration-500 ease-soft sm:h-16 sm:pl-6 sm:pr-3 ${
+          scrolled || open
+            ? "border-line bg-paper/85 shadow-[0_10px_40px_-18px_rgba(16,16,16,0.35)] backdrop-blur-xl"
+            : "border-line/70 bg-paper/70 shadow-[0_6px_28px_-20px_rgba(16,16,16,0.3)] backdrop-blur-lg"
+        }`}
+      >
         <a
           href="#top"
           onClick={() => setOpen(false)}
-          className="shrink-0 whitespace-nowrap font-display text-[14px] font-semibold tracking-tight text-ink sm:text-[15px]"
+          className="shrink-0 whitespace-nowrap font-display text-[15px] font-semibold tracking-tight text-ink sm:text-[17px]"
         >
           Nicolas Hurtado A<span className="text-accent">.</span>
         </a>
@@ -56,9 +56,9 @@ export default function Nav() {
             <a
               key={s.id}
               href={`#${s.id}`}
-              className="group font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-ink xl:text-[11px]"
+              className="group font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-body transition-colors hover:text-ink xl:text-[12px]"
             >
-              <span className="mr-1.5 text-faint group-hover:text-accent">
+              <span className="mr-1.5 text-muted transition-colors group-hover:text-accent">
                 0{i + 1}
               </span>
               {s.label}
@@ -71,7 +71,7 @@ export default function Nav() {
             href={profile.cv}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full border border-line bg-paper/60 px-3.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink transition-colors duration-300 hover:border-ink sm:px-4 sm:text-[11px]"
+            className="rounded-full bg-ink px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-paper shadow-[0_6px_18px_-8px_rgba(16,16,16,0.6)] transition-transform duration-300 ease-soft hover:scale-[1.04] sm:px-5 sm:py-3 sm:text-[12px]"
           >
             CV ↗
           </a>
@@ -122,9 +122,9 @@ export default function Nav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.28, ease: EASE }}
-            className="relative max-h-[calc(100svh-3.5rem)] overflow-y-auto border-t border-line bg-paper lg:hidden"
+            className="absolute inset-x-3 top-[calc(100%+0.5rem)] max-h-[calc(100svh-6rem)] overflow-y-auto rounded-3xl border border-line bg-paper px-2 shadow-[0_24px_60px_-28px_rgba(16,16,16,0.45)] sm:inset-x-5 lg:hidden"
           >
-            <div className="shell py-2">
+            <div className="px-4 py-2">
               {navSections.map((s, i) => (
                 <a
                   key={s.id}
@@ -138,7 +138,7 @@ export default function Nav() {
                   {s.label}
                 </a>
               ))}
-              <div className="flex flex-wrap gap-x-6 gap-y-2 py-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
+              <div className="flex flex-wrap gap-x-6 gap-y-2 py-4 font-mono text-[11.5px] uppercase tracking-[0.14em] text-muted">
                 <a href={profile.github} target="_blank" rel="noreferrer">
                   GitHub ↗
                 </a>

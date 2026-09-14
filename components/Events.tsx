@@ -104,19 +104,19 @@ export default function Events({ events }: { events: EventWithImages[] }) {
                       >
                         {event.title}
                       </h3>
-                      <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.12em] text-faint">
+                      <span className="shrink-0 font-mono text-[11.5px] font-medium uppercase tracking-[0.12em] text-muted">
                         {event.date}
                       </span>
                     </div>
 
                     <p
-                      className={`mt-1 font-mono text-[10.5px] uppercase tracking-[0.12em] transition-colors duration-500 ${
+                      className={`mt-1 font-mono text-[11.5px] uppercase tracking-[0.12em] transition-colors duration-500 ${
                         isActive ? "text-accent" : "text-muted"
                       }`}
                     >
                       {event.organizer}
                       {event.images.length > 1 ? (
-                        <span className="ml-2 text-faint">
+                        <span className="ml-2 text-muted">
                           {event.images.length} photos
                         </span>
                       ) : null}
@@ -136,7 +136,7 @@ export default function Events({ events }: { events: EventWithImages[] }) {
                         href={event.certificate}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-3 inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink transition-colors hover:text-accent"
+                        className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.12em] text-ink transition-colors hover:text-accent"
                       >
                         Certificate ↗
                       </a>
@@ -164,7 +164,7 @@ export default function Events({ events }: { events: EventWithImages[] }) {
                   </motion.div>
                 </AnimatePresence>
               </div>
-              <p className="mt-4 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+              <p className="mt-4 font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
                 {current.organizer} · {current.date}
               </p>
               <p className="mt-1 font-display text-lg font-semibold tracking-tight text-ink">

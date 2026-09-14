@@ -99,13 +99,13 @@ export default function Hero() {
       {/* soft veils so the name stays readable without hiding the motion.
           On phones the veil runs bottom-up (text sits at the bottom); from sm
           it also fades left-to-right, where the copy sits beside the motion. */}
-      <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/60 to-transparent sm:bg-gradient-to-r sm:from-paper sm:via-paper/35" />
+      <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/70 to-transparent sm:bg-gradient-to-r sm:from-paper sm:via-paper/45" />
       <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-paper via-paper/75 to-transparent sm:h-64 sm:via-paper/55" />
 
       <div className="shell relative w-full pb-12 sm:pb-20">
         <motion.div {...enter(0.15)} className="flex items-center gap-2.5">
           <span className="kicker-dot" />
-          <span className="kicker text-ink/60">
+          <span className="kicker text-ink">
             Data · AI · Intelligent Systems
           </span>
         </motion.div>
@@ -121,7 +121,7 @@ export default function Hero() {
 
         <motion.p
           {...enter(0.42)}
-          className="mt-5 max-w-xl text-[15.5px] leading-relaxed text-body sm:mt-7 sm:text-lg"
+          className="mt-5 max-w-2xl text-[17px] leading-relaxed text-body sm:mt-7 sm:text-xl"
         >
           {profile.role} —{" "}
           <em className="font-serif text-[1.18em] italic text-ink">
@@ -129,27 +129,76 @@ export default function Hero() {
           </em>
         </motion.p>
 
+        {/* Primary actions. The CV is the single thing a recruiter is most
+            likely to want, so it leads — full-size, directly under the name,
+            rather than tucked into a nav corner. */}
         <motion.div
           {...enter(0.56)}
-          className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-10 sm:gap-x-8 sm:gap-y-4"
+          className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
         >
           <a
-            href="#experience"
-            className="group inline-flex items-center gap-3 rounded-full bg-ink px-5 py-3 font-mono text-[10.5px] uppercase tracking-[0.14em] text-paper transition-transform duration-500 ease-soft hover:scale-[1.03] sm:px-6 sm:text-[11px]"
+            href={profile.cv}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center justify-center gap-3 rounded-full bg-ink px-8 py-4 font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-paper shadow-[0_14px_38px_-12px_rgba(16,16,16,0.75)] transition-transform duration-500 ease-soft hover:scale-[1.03] sm:px-9 sm:py-5 sm:text-[13px]"
           >
-            Explore
+            Download CV
+            <span className="transition-transform duration-500 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+              ↗
+            </span>
+          </a>
+          <a
+            href="#experience"
+            className="group inline-flex items-center justify-center gap-3 rounded-full border border-ink/25 bg-paper/70 px-8 py-4 font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-ink backdrop-blur-sm transition-colors duration-500 ease-soft hover:border-ink sm:px-9 sm:py-5 sm:text-[13px]"
+          >
+            Explore work
             <span className="transition-transform duration-500 ease-soft group-hover:translate-y-0.5">
               ↓
             </span>
           </a>
-          <span className="meta text-muted">{profile.location}</span>
-          <span className="meta inline-flex items-center gap-2 rounded-full border border-line bg-paper/70 px-3 py-1.5 text-ink sm:px-3.5">
-            English
-            <span className="text-accent">{profile.english}</span>
-          </span>
-          <span className="meta hidden text-faint lg:inline">
-            Currently @ BTG Pactual
-          </span>
+        </motion.div>
+
+        {/* The three facts a recruiter scans for. Each is a labelled card, so
+            the value reads at a glance instead of hiding inside a sentence. */}
+        <motion.div
+          {...enter(0.7)}
+          className="mt-6 grid max-w-2xl grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3"
+        >
+          <div className="rounded-2xl border border-line bg-paper/80 px-4 py-3 backdrop-blur-sm sm:px-5 sm:py-3.5">
+            <span className="block font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted sm:text-[11px]">
+              Based in
+            </span>
+            <span className="mt-1 block font-display text-[17px] font-semibold tracking-tight text-ink sm:text-xl">
+              {profile.location}
+            </span>
+          </div>
+
+          <div className="rounded-2xl border border-accent/35 bg-accent-soft px-4 py-3 sm:px-5 sm:py-3.5">
+            <span className="block font-mono text-[10.5px] uppercase tracking-[0.14em] text-accent sm:text-[11px]">
+              English
+            </span>
+            <span className="mt-1 flex items-baseline gap-1.5">
+              <span className="font-display text-[26px] font-semibold leading-none tracking-tight text-ink sm:text-3xl">
+                {profile.english}
+              </span>
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted sm:text-[11px]">
+                Advanced
+              </span>
+            </span>
+          </div>
+
+          <div className="col-span-2 rounded-2xl border border-line bg-paper/80 px-4 py-3 backdrop-blur-sm sm:col-span-1 sm:px-5 sm:py-3.5">
+            <span className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted sm:text-[11px]">
+              <span className="relative flex h-2 w-2" aria-hidden>
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+              </span>
+              Currently
+            </span>
+            <span className="mt-1 block font-display text-[17px] font-semibold tracking-tight text-ink sm:text-xl">
+              BTG Pactual
+            </span>
+          </div>
         </motion.div>
       </div>
     </section>

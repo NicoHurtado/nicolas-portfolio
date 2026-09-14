@@ -35,7 +35,7 @@ svg {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #dcdcda;
+  background: #c9c9c5;
   border-radius: 999px;
   border: 3px solid #ffffff;
 }
@@ -43,11 +43,11 @@ svg {
 @layer components {
   /* Micro label: mono, uppercase, wide tracking — used for section kickers */
   .kicker {
-    @apply font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:text-[11px] sm:tracking-kicker;
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted sm:text-[12px] sm:tracking-kicker;
   }
 
   .kicker-dot {
-    @apply inline-block h-[7px] w-[7px] rounded-full bg-accent;
+    @apply inline-block h-[8px] w-[8px] rounded-full bg-accent;
   }
 
   /* Shared horizontal padding for every section */
@@ -62,7 +62,7 @@ svg {
 
   /* Small mono label used on chips, meta rows and buttons */
   .meta {
-    @apply font-mono text-[10px] uppercase tracking-[0.12em] sm:text-[11px] sm:tracking-[0.14em];
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.12em] sm:text-[12px] sm:tracking-[0.14em];
   }
 
   /* Row of filters that scrolls sideways instead of stacking on phones */

@@ -75,7 +75,7 @@ export default function Experience() {
                         </span>
                       ) : null}
                     </span>
-                    <span className="meta text-faint">
+                    <span className="meta text-muted">
                       {job.location}
                     </span>
                   </div>
@@ -83,7 +83,7 @@ export default function Experience() {
                   <h3 className="mt-3 font-display text-xl font-semibold tracking-tight text-ink sm:mt-4 sm:text-[1.75rem]">
                     {job.company}
                     {job.note ? (
-                      <span className="ml-2.5 align-middle font-sans text-[13px] font-normal text-faint">
+                      <span className="ml-2.5 align-middle font-sans text-[14px] font-normal text-muted">
                         {job.note}
                       </span>
                     ) : null}
@@ -121,7 +121,7 @@ export default function Experience() {
                           <p className="font-serif text-lg italic text-ink">
                             {role.title}
                           </p>
-                          <p className="mt-0.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+                          <p className="mt-0.5 font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
                             {role.period}
                           </p>
                           <Bullets items={role.highlights} />
@@ -134,7 +134,7 @@ export default function Experience() {
                     {job.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-surface px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted"
+                        className="rounded-full bg-surface px-3 py-1 font-mono text-[11.5px] uppercase tracking-[0.1em] text-muted"
                       >
                         {tag}
                       </span>

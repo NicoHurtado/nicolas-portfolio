@@ -47,12 +47,19 @@ export default function RepoGallery({ repos }: { repos: GithubRepo[] }) {
               </span>
               <span className="kicker text-accent">Live from GitHub</span>
             </span>
-            <h3 className="mt-3 font-display text-[clamp(1.35rem,5.5vw,2.1rem)] font-semibold tracking-tight text-ink">
+            <h3 className="mt-3 font-display text-[clamp(1.6rem,6.5vw,2.6rem)] font-semibold tracking-tight text-ink">
               Everything else I&apos;m building
             </h3>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
-              {repos.length} public repositories pulled straight from my GitHub
-              — this list updates itself.
+            {/* The number is the point of this block — a visitor skimming
+                should register the volume of work without reading a word. */}
+            <p className="mt-4 flex items-baseline gap-3">
+              <span className="font-display text-[clamp(2.6rem,11vw,4rem)] font-semibold leading-none tracking-[-0.03em] text-ink">
+                {repos.length}
+              </span>
+              <span className="max-w-[16rem] text-[15px] leading-snug text-body">
+                public repositories, pulled straight from GitHub — this list
+                updates itself.
+              </span>
             </p>
           </div>
 
@@ -80,13 +87,20 @@ export default function RepoGallery({ repos }: { repos: GithubRepo[] }) {
                   setFilter(lang);
                   setExpanded(false);
                 }}
-                className={`shrink-0 snap-start whitespace-nowrap rounded-full border px-3.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] transition-colors duration-300 ${
+                className={`shrink-0 snap-start whitespace-nowrap rounded-full border px-4 py-2 font-mono text-[11.5px] font-medium uppercase tracking-[0.1em] transition-colors duration-300 sm:text-[12px] ${
                   filter === lang
                     ? "border-ink bg-ink text-paper"
-                    : "border-line text-muted hover:border-muted hover:text-ink"
+                    : "border-line bg-paper text-body hover:border-ink hover:text-ink"
                 }`}
               >
-                {lang} <span className="opacity-50">{count}</span>
+                {lang}{" "}
+                <span
+                  className={
+                    filter === lang ? "text-paper/70" : "text-accent"
+                  }
+                >
+                  {count}
+                </span>
               </button>
             ))}
           </div>
@@ -104,7 +118,7 @@ export default function RepoGallery({ repos }: { repos: GithubRepo[] }) {
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
-                  <h4 className="font-display text-[17px] font-semibold capitalize tracking-tight text-ink">
+                  <h4 className="font-display text-[18px] font-semibold capitalize tracking-tight text-ink sm:text-[19px]">
                     {humanize(repo.name)}
                   </h4>
                   <span className="text-faint transition-all duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent">
@@ -112,14 +126,14 @@ export default function RepoGallery({ repos }: { repos: GithubRepo[] }) {
                   </span>
                 </div>
                 {repo.description ? (
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-body">
                     {repo.description}
                   </p>
                 ) : null}
               </div>
-              <div className="mt-5 flex items-center gap-4 font-mono text-[10.5px] uppercase tracking-[0.1em] text-faint">
+              <div className="mt-5 flex items-center gap-4 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted">
                 {repo.language ? (
-                  <span className="text-muted">{repo.language}</span>
+                  <span className="rounded-full bg-surface px-2.5 py-1 text-body">{repo.language}</span>
                 ) : null}
                 {repo.stars > 0 ? <span>★ {repo.stars}</span> : null}
               </div>
@@ -132,7 +146,7 @@ export default function RepoGallery({ repos }: { repos: GithubRepo[] }) {
         <div className="mt-8 flex justify-center sm:mt-10">
           <button
             onClick={() => setExpanded((v) => !v)}
-            className="meta rounded-full border border-line px-5 py-2.5 text-ink transition-colors duration-300 hover:border-ink sm:px-6"
+            className="meta rounded-full bg-ink px-6 py-3.5 text-paper shadow-[0_10px_30px_-14px_rgba(16,16,16,0.7)] transition-transform duration-300 ease-soft hover:scale-[1.04] sm:px-8"
           >
             {expanded ? "Show less" : `All ${filtered.length} projects`}
           </button>

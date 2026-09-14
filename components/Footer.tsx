@@ -34,7 +34,7 @@ export default function Footer() {
         </Reveal>
 
         <Reveal delay={0.3}>
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 font-mono text-[10.5px] uppercase tracking-[0.14em] sm:gap-x-8 sm:text-[11px]">
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 font-mono text-[11.5px] uppercase tracking-[0.14em] sm:gap-x-8 sm:text-[11px]">
             {[
               ["GitHub", profile.github],
               ["LinkedIn", profile.linkedin],
@@ -53,7 +53,7 @@ export default function Footer() {
           </div>
         </Reveal>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 font-mono text-[10px] uppercase tracking-[0.12em] text-faint sm:mt-16 sm:gap-4 sm:text-[10.5px]">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 font-mono text-[11.5px] font-medium uppercase tracking-[0.12em] text-muted sm:mt-16 sm:gap-4 sm:text-[12px]">
           <span>
             © {year} {profile.shortName} · {profile.location}
           </span>

@@ -25,7 +25,7 @@ export default function Projects({ repos }: { repos: GithubRepo[] }) {
             <article className="group grid gap-4 border-t border-line py-8 transition-colors duration-500 sm:gap-5 sm:py-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-12">
               <div>
                 <div className="flex items-baseline gap-3 sm:gap-4">
-                  <span className="font-mono text-[11px] text-faint">
+                  <span className="font-mono text-[13px] font-medium text-accent sm:text-[15px]">
                     0{i + 1}
                   </span>
                   <h3 className="font-display text-[clamp(1.45rem,6vw,2.4rem)] font-semibold tracking-tight text-ink transition-transform duration-500 ease-soft group-hover:translate-x-1.5">
@@ -36,7 +36,7 @@ export default function Projects({ repos }: { repos: GithubRepo[] }) {
                   {p.technologies.map((t) => (
                     <span
                       key={t}
-                      className="rounded-full bg-surface px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted"
+                      className="rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-body"
                     >
                       {t}
                     </span>
@@ -45,7 +45,7 @@ export default function Projects({ repos }: { repos: GithubRepo[] }) {
               </div>
 
               <div className="flex flex-col justify-between gap-4 sm:gap-5 md:pt-1.5">
-                <p className="leading-relaxed text-body">{p.description}</p>
+                <p className="text-[17px] leading-relaxed text-body">{p.description}</p>
                 <div className="meta flex items-center gap-6">
                   {p.live ? (
                     <a

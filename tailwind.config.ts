@@ -12,10 +12,10 @@ const config: Config = {
         paper: "#FFFFFF", // page background — always white
         surface: "#F6F6F4", // soft card surface
         ink: "#101010", // headlines / primary text
-        body: "#3D3D3D", // body copy
-        muted: "#8C8C8C", // secondary text
-        faint: "#BDBDBD", // tertiary / ghost text
-        line: "#E9E9E7", // hairline borders
+        body: "#333333", // body copy
+        muted: "#5F5F5F", // secondary text — AA on white (6.4:1)
+        faint: "#8A8A8A", // tertiary / ghost text
+        line: "#E2E2DF", // hairline borders
         accent: "#FF4D00", // orange — small highlights only
         "accent-soft": "#FFF1EA",
       },

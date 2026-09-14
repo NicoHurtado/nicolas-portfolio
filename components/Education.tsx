@@ -39,32 +39,32 @@ export default function Education() {
               <div>
                 <p className="font-display text-[1.65rem] font-semibold tracking-tight text-ink sm:text-3xl">
                   {education.gpa.split(" ")[0]}
-                  <span className="text-base text-faint sm:text-lg"> / 5.0</span>
+                  <span className="text-base text-muted sm:text-lg"> / 5.0</span>
                 </p>
-                <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+                <p className="mt-1 font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
                   GPA
                 </p>
               </div>
               <div>
                 <p className="font-display text-[1.65rem] font-semibold tracking-tight text-ink sm:text-3xl">
-                  10<span className="text-base text-faint sm:text-lg">th</span>
+                  10<span className="text-base text-muted sm:text-lg">th</span>
                 </p>
-                <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+                <p className="mt-1 font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
                   Semester
                 </p>
               </div>
               <div>
                 <p className="font-display text-[1.65rem] font-semibold tracking-tight text-ink sm:text-3xl">
-                  English <span className="text-base text-faint sm:text-lg">C1</span>
+                  English <span className="text-base text-muted sm:text-lg">C1</span>
                 </p>
-                <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+                <p className="mt-1 font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
                   Bilingual Spanish / English
                 </p>
               </div>
             </div>
 
             <div className="mt-8 border-t border-line pt-6">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+              <p className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
                 Relevant coursework
               </p>
               <div className="mt-3 flex flex-wrap gap-1.5 sm:gap-2">

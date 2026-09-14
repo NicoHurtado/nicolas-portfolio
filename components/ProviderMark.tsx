@@ -94,7 +94,7 @@ export default function ProviderMark({
   return (
     <span
       className={`inline-flex shrink-0 items-center justify-center rounded-lg font-mono font-medium tracking-tight ${tile} ${
-        md ? "text-[11px]" : "text-[10px]"
+        md ? "text-[11px]" : "text-[11px]"
       }`}
       style={{ backgroundColor: `${mark.color}14`, color: mark.color }}
       aria-hidden
