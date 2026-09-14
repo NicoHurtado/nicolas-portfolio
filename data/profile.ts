@@ -13,7 +13,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/nicohurtado/",
   tiktok: "https://www.tiktok.com/@nicolashurtadoa_",
   tiktokHandle: "@nicolashurtadoa_",
-  tiktokFollowers: "90,000+",
+  tiktokFollowers: "100,000+",
   cv: "https://drive.google.com/file/d/1PaiS4px3eTDE_l27elXvwkqjONkvzHIT/view",
   focusAreas: [
     "Data Engineering",

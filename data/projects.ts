@@ -16,6 +16,21 @@ export const highlightedProjects: Project[] = [
     live: "https://www.medellintransportes.com/",
   },
   {
+    name: "Agentics Architecture",
+    description:
+      "AI operations assistant for small and mid-sized businesses: an agent that lives in Telegram, knows the business, and connects to its tools to look up information, schedule, and draft — by chat or by voice.",
+    technologies: [
+      "Hermes Agent",
+      "MCP",
+      "Telegram Bot API",
+      "Hetzner Cloud",
+      "Coolify",
+      "Docker",
+    ],
+    code: "https://agentsarch.com",
+    live: "https://agentsarch.com",
+  },
+  {
     name: "Cursia Enterprise",
     description:
       "B2B corporate training platform with AI-assisted course creation, admin panel, client dashboard, and an employee view with quizzes and certificates.",
