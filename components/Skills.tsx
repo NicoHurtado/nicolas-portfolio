@@ -1,6 +1,8 @@
 "use client";
 
-import { skillGroups, personGroups, aiTools } from "@/data/skills";
+import { skillGroups, personGroups } from "@/data/skills";
+import { ui } from "@/data/ui";
+import { useLang } from "@/lib/i18n";
 import { Kicker, Reveal, WordsIn } from "./motion";
 import TechIcon from "./TechIcon";
 
@@ -15,22 +17,24 @@ function Chip({ label }: { label: string }) {
 }
 
 export default function Skills() {
+  const { lang } = useLang();
+  const t = ui[lang].skills;
   return (
     <section id="skills" className="section-y scroll-mt-20 bg-surface sm:scroll-mt-24">
       <div className="shell">
-        <Kicker index="04" label="Capabilities" />
+        <Kicker index="04" label={t.kicker} />
         <h2 className="mt-5 max-w-3xl font-display text-[clamp(2rem,9vw,4rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink sm:mt-6">
-          <WordsIn text="AI and data, put to work on" />{" "}
+          <WordsIn text={t.titleA} />{" "}
           <WordsIn
-            text="everyday problems."
+            text={t.titleB}
             delay={0.15}
             className="font-serif font-normal italic tracking-normal"
           />
         </h2>
 
         <div className="mt-10 sm:mt-16">
-          {skillGroups.map((group, i) => (
-            <Reveal key={group.title} delay={i * 0.04}>
+          {skillGroups[lang].map((group, i) => (
+            <Reveal key={i} delay={i * 0.04}>
               <div className="grid gap-3 border-t border-line/90 py-7 sm:gap-4 sm:py-8 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-12">
                 <h3 className="font-display text-lg font-semibold tracking-tight text-ink sm:text-xl">
                   {group.title}
@@ -44,31 +48,8 @@ export default function Skills() {
             </Reveal>
           ))}
 
-          {/* AI-native tooling — the differentiator */}
-          <Reveal>
-            <div className="grid gap-3 border-t border-line/90 py-7 sm:gap-4 sm:py-8 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-12">
-              <div>
-                <h3 className="font-display text-lg font-semibold tracking-tight text-ink sm:text-xl">
-                  Agentic AI{" "}
-                  <span className="font-serif font-normal italic">
-                    & AI-native engineering
-                  </span>
-                </h3>
-                <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted">
-                  Building and orchestrating AI agents for coding, design, and
-                  automation.
-                </p>
-              </div>
-              <div className="flex flex-wrap content-start gap-1.5 sm:gap-2">
-                {aiTools.map((tool) => (
-                  <Chip key={tool} label={tool} />
-                ))}
-              </div>
-            </div>
-          </Reveal>
-
-          {personGroups.map((group) => (
-            <Reveal key={group.title}>
+          {personGroups[lang].map((group, i) => (
+            <Reveal key={`p-${i}`}>
               <div className="grid gap-3 border-t border-line/90 py-7 sm:gap-4 sm:py-8 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-12">
                 <h3 className="font-display text-lg font-semibold tracking-tight text-ink sm:text-xl">
                   {group.title}

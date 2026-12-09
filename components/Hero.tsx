@@ -2,12 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { profile } from "@/data/profile";
+import { profile, profileText, cv } from "@/data/profile";
+import { ui } from "@/data/ui";
+import { useLang } from "@/lib/i18n";
 import { EASE } from "./motion";
 import GridRise from "./GridRise";
 
 export default function Hero() {
   const reduce = useReducedMotion();
+  const { lang } = useLang();
+  const t = ui[lang].hero;
 
   /* The tile field is framed differently on each layout — a right-hand panel
      beside the headline on desktop, a full-bleed backdrop behind it on phones —
@@ -106,7 +110,7 @@ export default function Hero() {
         <motion.div {...enter(0.15)} className="flex items-center gap-2.5">
           <span className="kicker-dot" />
           <span className="kicker text-ink">
-            Data · AI · Intelligent Systems
+            {t.kicker}
           </span>
         </motion.div>
 
@@ -123,9 +127,9 @@ export default function Hero() {
           {...enter(0.42)}
           className="mt-5 max-w-2xl text-[17px] leading-relaxed text-body sm:mt-7 sm:text-xl"
         >
-          {profile.role} —{" "}
+          {profileText[lang].role} —{" "}
           <em className="font-serif text-[1.18em] italic text-ink">
-            building intelligence that feels effortless.
+            {t.tagline}
           </em>
         </motion.p>
 
@@ -137,12 +141,12 @@ export default function Hero() {
           className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
         >
           <a
-            href={profile.cv}
+            href={cv[lang]}
             target="_blank"
             rel="noreferrer"
             className="group inline-flex items-center justify-center gap-3 rounded-full bg-ink px-8 py-4 font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-paper shadow-[0_14px_38px_-12px_rgba(16,16,16,0.75)] transition-transform duration-500 ease-soft hover:scale-[1.03] sm:px-9 sm:py-5 sm:text-[13px]"
           >
-            Download CV
+            {t.downloadCv}
             <span className="transition-transform duration-500 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
               ↗
             </span>
@@ -151,7 +155,7 @@ export default function Hero() {
             href="#experience"
             className="group inline-flex items-center justify-center gap-3 rounded-full border border-ink/25 bg-paper/70 px-8 py-4 font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-ink backdrop-blur-sm transition-colors duration-500 ease-soft hover:border-ink sm:px-9 sm:py-5 sm:text-[13px]"
           >
-            Explore work
+            {t.explore}
             <span className="transition-transform duration-500 ease-soft group-hover:translate-y-0.5">
               ↓
             </span>
@@ -166,23 +170,26 @@ export default function Hero() {
         >
           <div className="rounded-2xl border border-line bg-paper/80 px-4 py-3 backdrop-blur-sm sm:px-5 sm:py-3.5">
             <span className="block font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted sm:text-[11px]">
-              Based in
+              {t.basedIn}
             </span>
             <span className="mt-1 block font-display text-[17px] font-semibold tracking-tight text-ink sm:text-xl">
               {profile.location}
+            </span>
+            <span className="mt-0.5 block font-mono text-[10.5px] uppercase tracking-[0.12em] text-accent sm:text-[11px]">
+              {t.remote}
             </span>
           </div>
 
           <div className="rounded-2xl border border-accent/35 bg-accent-soft px-4 py-3 sm:px-5 sm:py-3.5">
             <span className="block font-mono text-[10.5px] uppercase tracking-[0.14em] text-accent sm:text-[11px]">
-              English
+              {t.english}
             </span>
             <span className="mt-1 flex items-baseline gap-1.5">
               <span className="font-display text-[26px] font-semibold leading-none tracking-tight text-ink sm:text-3xl">
                 {profile.english}
               </span>
               <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted sm:text-[11px]">
-                Advanced
+                {t.advanced}
               </span>
             </span>
           </div>
@@ -193,10 +200,10 @@ export default function Hero() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
               </span>
-              Currently
+              {t.currently}
             </span>
             <span className="mt-1 block font-display text-[17px] font-semibold tracking-tight text-ink sm:text-xl">
-              BTG Pactual
+              {profile.currentCompany}
             </span>
           </div>
         </motion.div>

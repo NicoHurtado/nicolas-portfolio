@@ -3,6 +3,9 @@
 import { useMemo, useState } from "react";
 import type { GithubRepo } from "@/lib/github";
 import { profile } from "@/data/profile";
+import { repoDescription } from "@/data/projects";
+import { ui } from "@/data/ui";
+import { useLang } from "@/lib/i18n";
 import { Reveal } from "./motion";
 
 const INITIAL = 9;
@@ -13,6 +16,9 @@ function humanize(name: string) {
 }
 
 export default function RepoGallery({ repos }: { repos: GithubRepo[] }) {
+  const { lang: uiLang } = useLang();
+  const t = ui[uiLang].repos;
+  // "All" and "Other" are internal keys; their labels come from `t`.
   const [filter, setFilter] = useState<string>("All");
   const [expanded, setExpanded] = useState(false);
 
@@ -45,10 +51,10 @@ export default function RepoGallery({ repos }: { repos: GithubRepo[] }) {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
               </span>
-              <span className="kicker text-accent">Live from GitHub</span>
+              <span className="kicker text-accent">{t.kicker}</span>
             </span>
             <h3 className="mt-3 font-display text-[clamp(1.6rem,6.5vw,2.6rem)] font-semibold tracking-tight text-ink">
-              Everything else I&apos;m building
+              {t.title}
             </h3>
             {/* The number is the point of this block — a visitor skimming
                 should register the volume of work without reading a word. */}
@@ -57,8 +63,7 @@ export default function RepoGallery({ repos }: { repos: GithubRepo[] }) {
                 {repos.length}
               </span>
               <span className="max-w-[16rem] text-[15px] leading-snug text-body">
-                public repositories, pulled straight from GitHub — this list
-                updates itself.
+                {t.count}
               </span>
             </p>
           </div>
@@ -69,7 +74,7 @@ export default function RepoGallery({ repos }: { repos: GithubRepo[] }) {
             rel="noreferrer"
             className="group/gh meta inline-flex items-center gap-2 rounded-full border border-line bg-paper px-4 py-2.5 text-ink transition-colors duration-300 hover:border-ink sm:px-5"
           >
-            View profile
+            {t.viewProfile}
             <span className="transition-transform duration-300 ease-soft group-hover/gh:-translate-y-0.5 group-hover/gh:translate-x-0.5">
               ↗
             </span>
@@ -93,7 +98,7 @@ export default function RepoGallery({ repos }: { repos: GithubRepo[] }) {
                     : "border-line bg-paper text-body hover:border-ink hover:text-ink"
                 }`}
               >
-                {lang}{" "}
+                {lang === "All" ? t.all : lang === "Other" ? t.other : lang}{" "}
                 <span
                   className={
                     filter === lang ? "text-paper/70" : "text-accent"
@@ -125,9 +130,9 @@ export default function RepoGallery({ repos }: { repos: GithubRepo[] }) {
                     ↗
                   </span>
                 </div>
-                {repo.description ? (
+                {repoDescription(repo.name, repo.description, uiLang) ? (
                   <p className="mt-2.5 text-[15px] leading-relaxed text-body">
-                    {repo.description}
+                    {repoDescription(repo.name, repo.description, uiLang)}
                   </p>
                 ) : null}
               </div>
@@ -148,7 +153,7 @@ export default function RepoGallery({ repos }: { repos: GithubRepo[] }) {
             onClick={() => setExpanded((v) => !v)}
             className="meta rounded-full bg-ink px-6 py-3.5 text-paper shadow-[0_10px_30px_-14px_rgba(16,16,16,0.7)] transition-transform duration-300 ease-soft hover:scale-[1.04] sm:px-8"
           >
-            {expanded ? "Show less" : `All ${filtered.length} projects`}
+            {expanded ? t.showLess : t.showAll(filtered.length)}
           </button>
         </div>
       ) : null}

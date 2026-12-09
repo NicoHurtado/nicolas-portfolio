@@ -2,12 +2,47 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { profile, navSections } from "@/data/profile";
+import { profile, cv, navSections } from "@/data/profile";
+import { ui } from "@/data/ui";
+import { LANGS, useLang } from "@/lib/i18n";
 import { EASE } from "./motion";
+
+/** EN / ES pill. The active language is filled; the other is a button. */
+function LangSwitch({ className = "" }: { className?: string }) {
+  const { lang, setLang } = useLang();
+  return (
+    <div
+      role="group"
+      aria-label={ui[lang].nav.language}
+      className={`flex items-center rounded-full border border-line bg-surface/80 p-0.5 ${className}`}
+    >
+      {LANGS.map((l) => {
+        const active = l === lang;
+        return (
+          <button
+            key={l}
+            type="button"
+            lang={l}
+            onClick={() => setLang(l)}
+            aria-pressed={active}
+            aria-label={l === "en" ? "English" : "Español"}
+            className={`rounded-full px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] transition-colors duration-300 sm:px-3 sm:text-[11.5px] ${
+              active ? "bg-ink text-paper" : "text-muted hover:text-ink"
+            }`}
+          >
+            {l}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { lang } = useLang();
+  const t = ui[lang].nav;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -52,23 +87,24 @@ export default function Nav() {
         </a>
 
         <nav className="hidden items-center gap-4 lg:flex xl:gap-7">
-          {navSections.map((s, i) => (
+          {navSections.map((id, i) => (
             <a
-              key={s.id}
-              href={`#${s.id}`}
+              key={id}
+              href={`#${id}`}
               className="group font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-body transition-colors hover:text-ink xl:text-[12px]"
             >
               <span className="mr-1.5 text-muted transition-colors group-hover:text-accent">
                 0{i + 1}
               </span>
-              {s.label}
+              {t[id]}
             </a>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
+          <LangSwitch />
           <a
-            href={profile.cv}
+            href={cv[lang]}
             target="_blank"
             rel="noreferrer"
             className="rounded-full bg-ink px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-paper shadow-[0_6px_18px_-8px_rgba(16,16,16,0.6)] transition-transform duration-300 ease-soft hover:scale-[1.04] sm:px-5 sm:py-3 sm:text-[12px]"
@@ -81,7 +117,7 @@ export default function Nav() {
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? t.closeMenu : t.openMenu}
             className="-mr-1.5 flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface lg:hidden"
           >
             <span className="relative block h-3 w-5">
@@ -125,17 +161,17 @@ export default function Nav() {
             className="absolute inset-x-3 top-[calc(100%+0.5rem)] max-h-[calc(100svh-6rem)] overflow-y-auto rounded-3xl border border-line bg-paper px-2 shadow-[0_24px_60px_-28px_rgba(16,16,16,0.45)] sm:inset-x-5 lg:hidden"
           >
             <div className="px-4 py-2">
-              {navSections.map((s, i) => (
+              {navSections.map((id, i) => (
                 <a
-                  key={s.id}
-                  href={`#${s.id}`}
+                  key={id}
+                  href={`#${id}`}
                   onClick={() => setOpen(false)}
                   className="flex items-center gap-4 border-b border-line/70 py-4 font-display text-lg font-semibold tracking-tight text-ink last:border-b-0"
                 >
                   <span className="font-mono text-[11px] font-normal text-faint">
                     0{i + 1}
                   </span>
-                  {s.label}
+                  {t[id]}
                 </a>
               ))}
               <div className="flex flex-wrap gap-x-6 gap-y-2 py-4 font-mono text-[11.5px] uppercase tracking-[0.14em] text-muted">
@@ -146,7 +182,7 @@ export default function Nav() {
                   LinkedIn ↗
                 </a>
                 <a href="#contact" onClick={() => setOpen(false)}>
-                  Contact
+                  {t.contact}
                 </a>
               </div>
             </div>

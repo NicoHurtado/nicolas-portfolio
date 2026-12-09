@@ -5,6 +5,8 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import type { EventWithImages } from "@/data/events";
 import type { EventImage } from "@/lib/eventImages";
+import { ui } from "@/data/ui";
+import { useLang } from "@/lib/i18n";
 import { EASE, Kicker, Reveal, WordsIn } from "./motion";
 
 /**
@@ -63,23 +65,25 @@ function Collage({
 export default function Events({ events }: { events: EventWithImages[] }) {
   const [active, setActive] = useState(0);
   const current = events[active];
+  const { lang } = useLang();
+  const t = ui[lang].events;
 
   return (
     <section id="events" className="section-y scroll-mt-20 sm:scroll-mt-24">
       <div className="shell">
-        <Kicker index="06" label="Events & community" />
+        <Kicker index="06" label={t.kicker} />
         <div className="mt-5 flex flex-wrap items-end justify-between gap-4 sm:mt-6 sm:gap-6">
           <h2 className="max-w-3xl font-display text-[clamp(2rem,9vw,4rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
-            <WordsIn text="Out in" />{" "}
+            <WordsIn text={t.titleA} />{" "}
             <WordsIn
-              text="the ecosystem."
+              text={t.titleB}
               delay={0.15}
               className="font-serif font-normal italic tracking-normal"
             />
           </h2>
           <Reveal delay={0.2}>
             <p className="meta text-muted">
-              {events.length} events & visits
+              {t.count(events.length)}
             </p>
           </Reveal>
         </div>
@@ -105,7 +109,7 @@ export default function Events({ events }: { events: EventWithImages[] }) {
                         {event.title}
                       </h3>
                       <span className="shrink-0 font-mono text-[11.5px] font-medium uppercase tracking-[0.12em] text-muted">
-                        {event.date}
+                        {event.date[lang]}
                       </span>
                     </div>
 
@@ -117,13 +121,13 @@ export default function Events({ events }: { events: EventWithImages[] }) {
                       {event.organizer}
                       {event.images.length > 1 ? (
                         <span className="ml-2 text-muted">
-                          {event.images.length} photos
+                          {t.photos(event.images.length)}
                         </span>
                       ) : null}
                     </p>
 
                     <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-muted">
-                      {event.description}
+                      {event.description[lang]}
                     </p>
 
                     {/* on touch / small screens the collage lives in the row */}
@@ -138,7 +142,7 @@ export default function Events({ events }: { events: EventWithImages[] }) {
                         rel="noreferrer"
                         className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.12em] text-ink transition-colors hover:text-accent"
                       >
-                        Certificate ↗
+                        {t.certificate} ↗
                       </a>
                     ) : null}
                   </div>
@@ -165,7 +169,7 @@ export default function Events({ events }: { events: EventWithImages[] }) {
                 </AnimatePresence>
               </div>
               <p className="mt-4 font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
-                {current.organizer} · {current.date}
+                {current.organizer} · {current.date[lang]}
               </p>
               <p className="mt-1 font-display text-lg font-semibold tracking-tight text-ink">
                 {current.title}

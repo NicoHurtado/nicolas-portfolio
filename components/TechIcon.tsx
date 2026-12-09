@@ -384,7 +384,33 @@ const GLYPHS: Record<string, ReactNode> = {
   ),
 };
 
-const key = (name: string) => name.toLowerCase().replace(/[\s._&/,-]+/g, "");
+const key = (name: string) =>
+  name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\s._&/,()-]+/g, "");
+
+/** Skill labels (in either language) that reuse another technology's glyph. */
+const ALIASES: Record<string, string> = {
+  javascript: "typescript",
+  llmapplications: "llms",
+  aplicacionesconllm: "llms",
+  agentesdeia: "aiagents",
+  modelcontextprotocolmcp: "mcp",
+  openaiapi: "openai",
+  claudeapi: "claude",
+  apachesparkpyspark: "apachespark",
+  apacheiceberg: "iceberg",
+  etlpipelines: "datalakes",
+  pipelinesetl: "datalakes",
+  lakehousestarschemamodeling: "datalakes",
+  lakehousemodeladoestrella: "datalakes",
+  apisrest: "restapis",
+  microservicios: "microservices",
+  awss3ecslambdardsstepfunctions: "awsservicesdataanalyticstools",
+  cicdgithubactions: "cicd",
+};
 
 export default function TechIcon({
   name,
@@ -393,7 +419,8 @@ export default function TechIcon({
   name: string;
   className?: string;
 }) {
-  const glyph = GLYPHS[key(name)];
+  const k = key(name);
+  const glyph = GLYPHS[k] ?? GLYPHS[ALIASES[k] ?? ""];
   if (!glyph) return null;
 
   return (

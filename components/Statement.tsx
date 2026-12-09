@@ -2,7 +2,9 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { profile } from "@/data/profile";
+import { profile, profileText } from "@/data/profile";
+import { ui } from "@/data/ui";
+import { useLang } from "@/lib/i18n";
 import { Reveal, WordsIn } from "./motion";
 
 /** One paragraph word: fades from ghost-gray to ink as the section scrolls. */
@@ -30,7 +32,10 @@ export default function Statement() {
     offset: ["start 0.85", "end 0.5"],
   });
 
-  const words = profile.bio.split(" ");
+  const { lang } = useLang();
+  const t = ui[lang].statement;
+  const text = profileText[lang];
+  const words = text.bio.split(" ");
 
   return (
     <section className="shell py-14 sm:py-20">
@@ -39,15 +44,15 @@ export default function Statement() {
           <Reveal y={12}>
             <div className="flex items-center gap-2.5">
               <span className="kicker-dot" />
-              <span className="kicker">The approach</span>
+              <span className="kicker">{t.kicker}</span>
             </div>
           </Reveal>
 
           <h2 className="mt-4 font-display text-[clamp(1.7rem,7vw,2.8rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink">
-            <WordsIn text="Complexity in." />
+            <WordsIn text={t.titleA} />
             <br />
             <WordsIn
-              text="Clarity out."
+              text={t.titleB}
               delay={0.15}
               className="font-serif font-normal italic tracking-normal"
             />
@@ -82,10 +87,10 @@ export default function Statement() {
               </span>
 
               <span className="mt-5 block font-display text-[clamp(2.4rem,10vw,3.4rem)] font-semibold leading-none tracking-[-0.03em] text-ink">
-                {profile.tiktokFollowers}
+                {text.tiktokFollowers}
               </span>
               <span className="mt-2 block text-[15px] leading-snug text-body sm:text-base">
-                followers who learn AI, data and software from me
+                {t.followersLine}
               </span>
               <span className="mt-4 block border-t border-line pt-4 font-mono text-[11px] uppercase tracking-[0.12em] text-muted sm:text-[11.5px]">
                 {profile.tiktokHandle}
@@ -112,20 +117,18 @@ export default function Statement() {
 
           <Reveal delay={0.08} className="mt-7">
             <p className="max-w-2xl text-[17px] leading-relaxed text-body">
-              I&apos;m also a{" "}
-              <span className="text-ink">technology communicator</span>:{" "}
-              {profile.tiktokFollowers} people follow along on TikTok, where I
-              make AI, data, and software engineering easy to understand for a
-              general audience.
+              {t.communicatorA}{" "}
+              <span className="text-ink">{t.communicator}</span>
+              {t.communicatorB(text.tiktokFollowers)}
             </p>
           </Reveal>
 
           {/* Interests — a quiet coda, not a section of its own */}
           <Reveal delay={0.12} className="mt-8">
             <div className="max-w-2xl border-t border-line pt-6">
-              <p className="kicker">What pulls me in</p>
+              <p className="kicker">{t.pullsMe}</p>
               <p className="mt-3 leading-relaxed text-body">
-                {profile.interests}
+                {text.interests}
               </p>
               {/* The one that's personal, given room to read as such. */}
               <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-accent/25 bg-accent-soft p-4 sm:gap-4 sm:p-5">
@@ -144,11 +147,10 @@ export default function Statement() {
                 </span>
                 <span>
                   <span className="block font-display text-[17px] font-semibold tracking-tight text-ink sm:text-lg">
-                    Wellness &amp; health
+                    {t.wellness}
                   </span>
                   <span className="mt-1 block leading-relaxed text-body">
-                    The idea of contributing to people&apos;s health from
-                    technology — prevention above all — genuinely excites me.
+                    {t.wellnessText}
                   </span>
                 </span>
               </div>

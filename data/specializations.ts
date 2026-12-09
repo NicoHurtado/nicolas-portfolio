@@ -1,3 +1,5 @@
+import type { Localized } from "@/lib/i18n";
+
 export type Specialization = {
   title: string;
   provider: string;
@@ -31,16 +33,16 @@ export const specializations: Specialization[] = [
  * Each group renders under its own title, with the same card treatment.
  */
 export type FeaturedGroup = {
-  title: string;
+  title: Localized<string>;
   /** Short label shown on each card, e.g. "Specialization". */
-  kind: string;
+  kind: Localized<string>;
   items: Specialization[];
 };
 
 export const featuredGroups: FeaturedGroup[] = [
   {
-    title: "Specializations",
-    kind: "Specialization",
+    title: { en: "Specializations", es: "Especializaciones" },
+    kind: { en: "Specialization", es: "Especialización" },
     items: specializations,
   },
   // Example of what comes next — delete this comment and add a real group:

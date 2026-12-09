@@ -4,14 +4,19 @@ import { useState } from "react";
 import {
   certifications,
   certCategories,
+  certCategoryLabels,
   type CertCategory,
 } from "@/data/certifications";
+import { ui } from "@/data/ui";
+import { useLang } from "@/lib/i18n";
 import { featuredGroups, specializations } from "@/data/specializations";
 import { Kicker, Reveal, WordsIn } from "./motion";
 import ProviderMark from "./ProviderMark";
 
 export default function Certifications() {
   const [active, setActive] = useState<CertCategory | "All">("All");
+  const { lang } = useLang();
+  const t = ui[lang].certifications;
 
   const shown =
     active === "All"
@@ -20,20 +25,19 @@ export default function Certifications() {
 
   return (
     <section id="certifications" className="section-y shell scroll-mt-20 sm:scroll-mt-24">
-      <Kicker index="05" label="Certifications" />
+      <Kicker index="05" label={t.kicker} />
       <div className="mt-5 flex flex-wrap items-end justify-between gap-4 sm:mt-6 sm:gap-6">
         <h2 className="max-w-2xl font-display text-[clamp(2rem,9vw,4rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
-          <WordsIn text="Proof of" />{" "}
+          <WordsIn text={t.titleA} />{" "}
           <WordsIn
-            text="continuous learning."
+            text={t.titleB}
             delay={0.15}
             className="font-serif font-normal italic tracking-normal"
           />
         </h2>
         <Reveal delay={0.2}>
           <p className="meta text-muted">
-            {certifications.length} certificates · {specializations.length}{" "}
-            specializations
+            {t.summary(certifications.length, specializations.length)}
           </p>
         </Reveal>
       </div>
@@ -42,16 +46,16 @@ export default function Certifications() {
       <Reveal className="mt-10 sm:mt-14">
         <div className="flex items-center gap-4">
           <h3 className="font-display text-lg font-semibold tracking-tight text-ink sm:text-xl">
-            Featured
+            {t.featured}
           </h3>
           <span className="h-px flex-1 bg-line" />
         </div>
       </Reveal>
 
       {featuredGroups.map((group, g) => (
-        <div key={group.title} className={g === 0 ? "mt-8" : "mt-10"}>
+        <div key={g} className={g === 0 ? "mt-8" : "mt-10"}>
           <Reveal y={12}>
-            <p className="kicker">{group.title}</p>
+            <p className="kicker">{group.title[lang]}</p>
           </Reveal>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {group.items.map((item, i) => (
@@ -73,7 +77,7 @@ export default function Certifications() {
                       </span>
                     </span>
                     <span className="mt-1.5 block font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
-                      {item.provider} · {item.year} · {group.kind}
+                      {item.provider} · {item.year} · {group.kind[lang]}
                     </span>
                   </span>
                 </a>
@@ -87,11 +91,11 @@ export default function Certifications() {
       <Reveal className="mt-12 sm:mt-16">
         <div className="flex items-center gap-4">
           <h3 className="font-display text-lg font-semibold tracking-tight text-ink sm:text-xl">
-            All certificates
+            {t.all}
           </h3>
           <span className="h-px flex-1 bg-line" />
           <span className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
-            {shown.length} shown
+            {t.shown(shown.length)}
           </span>
         </div>
       </Reveal>
@@ -99,7 +103,7 @@ export default function Certifications() {
       <Reveal className="mt-6">
         <div className="flex items-center gap-x-3 gap-y-3 overflow-x-auto rounded-2xl border border-line bg-surface/60 p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:px-4">
           <span className="shrink-0 pl-1 font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
-            Filter
+            {t.filter}
           </span>
           {(["All", ...certCategories] as const).map((cat) => {
             const count =
@@ -118,7 +122,7 @@ export default function Certifications() {
                     : "border-line bg-paper text-ink hover:-translate-y-px hover:border-ink"
                 }`}
               >
-                {cat}{" "}
+                {cat === "All" ? t.allFilter : certCategoryLabels[lang][cat]}{" "}
                 <span className={isActive ? "opacity-70" : "text-muted"}>
                   {count}
                 </span>
@@ -142,7 +146,7 @@ export default function Certifications() {
                 {cert.title}
               </h4>
               <p className="hidden truncate text-sm text-muted md:block">
-                {cert.topics}
+                {cert.topics[lang]}
               </p>
               <p className="col-start-2 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-body sm:col-start-auto sm:justify-end sm:text-[11px] sm:tracking-[0.12em]">
                 <span className="truncate">{cert.provider}</span>

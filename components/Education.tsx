@@ -1,19 +1,24 @@
 "use client";
 
-import { education } from "@/data/education";
+import { education as educationByLang } from "@/data/education";
+import { ui } from "@/data/ui";
+import { useLang } from "@/lib/i18n";
 import { Kicker, Reveal, WordsIn } from "./motion";
 
 export default function Education() {
+  const { lang } = useLang();
+  const t = ui[lang].education;
+  const education = educationByLang[lang];
   return (
     <section id="education" className="section-y scroll-mt-20 bg-surface sm:scroll-mt-24">
       <div className="shell grid gap-10 sm:gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         <div>
-          <Kicker index="02" label="Education" />
+          <Kicker index="02" label={t.kicker} />
           <h2 className="mt-5 font-display text-[clamp(2rem,9vw,4rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink sm:mt-6">
-            <WordsIn text="Grounded in" />
+            <WordsIn text={t.titleA} />
             <br />
             <WordsIn
-              text="computer science."
+              text={t.titleB}
               delay={0.15}
               className="font-serif font-normal italic tracking-normal"
             />
@@ -38,34 +43,34 @@ export default function Education() {
             <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 sm:gap-6">
               <div>
                 <p className="font-display text-[1.65rem] font-semibold tracking-tight text-ink sm:text-3xl">
-                  {education.gpa.split(" ")[0]}
+                  {education.gpa}
                   <span className="text-base text-muted sm:text-lg"> / 5.0</span>
                 </p>
                 <p className="mt-1 font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
-                  GPA
+                  {t.gpa}
                 </p>
               </div>
               <div>
                 <p className="font-display text-[1.65rem] font-semibold tracking-tight text-ink sm:text-3xl">
-                  10<span className="text-base text-muted sm:text-lg">th</span>
+                  {education.graduation}
                 </p>
                 <p className="mt-1 font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
-                  Semester
+                  {t.graduation}
                 </p>
               </div>
               <div>
                 <p className="font-display text-[1.65rem] font-semibold tracking-tight text-ink sm:text-3xl">
-                  English <span className="text-base text-muted sm:text-lg">C1</span>
+                  {t.english} <span className="text-base text-muted sm:text-lg">C1</span>
                 </p>
                 <p className="mt-1 font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
-                  Bilingual Spanish / English
+                  {t.bilingual}
                 </p>
               </div>
             </div>
 
             <div className="mt-8 border-t border-line pt-6">
               <p className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
-                Relevant coursework
+                {t.coursework}
               </p>
               <div className="mt-3 flex flex-wrap gap-1.5 sm:gap-2">
                 {education.coursework.map((c) => (

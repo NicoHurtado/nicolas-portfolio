@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import { fetchGithubRepos } from "@/lib/github";
 import { eventImages } from "@/lib/eventImages";
 import { events } from "@/data/events";
+import { LanguageProvider } from "@/lib/i18n";
 
 export default async function Home() {
   const repos = await fetchGithubRepos();
@@ -23,17 +24,19 @@ export default async function Home() {
   }));
 
   return (
-    <main className="bg-paper">
-      <Nav />
-      <Hero />
-      <Statement />
-      <Experience />
-      <Education />
-      <Projects repos={repos} />
-      <Skills />
-      <Certifications />
-      <Events events={eventsWithImages} />
-      <Footer />
-    </main>
+    <LanguageProvider>
+      <main className="bg-paper">
+        <Nav />
+        <Hero />
+        <Statement />
+        <Experience />
+        <Education />
+        <Projects repos={repos} />
+        <Skills />
+        <Certifications />
+        <Events events={eventsWithImages} />
+        <Footer />
+      </main>
+    </LanguageProvider>
   );
 }

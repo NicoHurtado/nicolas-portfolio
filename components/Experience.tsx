@@ -1,6 +1,8 @@
 "use client";
 
-import { experience } from "@/data/experience";
+import { experience as experienceByLang } from "@/data/experience";
+import { ui } from "@/data/ui";
+import { useLang } from "@/lib/i18n";
 import { Kicker, Reveal, WordsIn } from "./motion";
 
 function Bullets({ items }: { items: string[] }) {
@@ -17,26 +19,27 @@ function Bullets({ items }: { items: string[] }) {
 }
 
 export default function Experience() {
+  const { lang } = useLang();
+  const t = ui[lang].experience;
+  const experience = experienceByLang[lang];
   return (
     <section id="experience" className="section-y shell scroll-mt-20 sm:scroll-mt-24">
       <div className="grid gap-10 sm:gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         {/* sticky intro column */}
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <Kicker index="01" label="Experience" />
+          <Kicker index="01" label={t.kicker} />
           <h2 className="mt-5 font-display text-[clamp(2rem,9vw,4rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink sm:mt-6">
-            <WordsIn text="Where I've" />
+            <WordsIn text={t.titleA} />
             <br />
             <WordsIn
-              text="built things."
+              text={t.titleB}
               delay={0.15}
               className="font-serif font-normal italic tracking-normal"
             />
           </h2>
           <Reveal delay={0.2}>
             <p className="mt-5 max-w-sm leading-relaxed text-muted sm:mt-6">
-              From Latin America&apos;s largest investment bank to products I
-              co-founded — always at the intersection of data, AI, and
-              software that ships.
+              {t.intro}
             </p>
           </Reveal>
         </div>
@@ -71,7 +74,7 @@ export default function Experience() {
                       {job.current ? (
                         <span className="ml-3 inline-flex items-center gap-1.5 text-accent">
                           <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
-                          Now
+                          {t.now}
                         </span>
                       ) : null}
                     </span>

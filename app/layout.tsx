@@ -31,13 +31,13 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nicolas Hurtado — Data, AI & Intelligent Systems",
+  title: "Nicolas Hurtado — AI Engineer · Data & Backend Engineer",
   description:
-    "Portfolio of Nicolas Hurtado — data engineering, data science, AI and backend. Experience, projects, certifications.",
+    "Portfolio of Nicolas Hurtado — AI engineering, LLM agents and MCP servers, data pipelines on AWS, machine learning and backend. Experience, projects, certifications.",
   openGraph: {
-    title: "Nicolas Hurtado — Data, AI & Intelligent Systems",
+    title: "Nicolas Hurtado — AI Engineer · Data & Backend Engineer",
     description:
-      "Data engineering, data science, AI and backend. Experience, projects, certifications.",
+      "AI engineering, LLM agents and MCP servers, data pipelines on AWS, machine learning and backend. Experience, projects, certifications.",
     type: "website",
   },
 };

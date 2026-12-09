@@ -1,5 +1,5 @@
 import { profile } from "@/data/profile";
-import { excludedRepos, repoDescriptions } from "@/data/projects";
+import { excludedRepos } from "@/data/projects";
 
 export type GithubRepo = {
   name: string;
@@ -61,7 +61,9 @@ export async function fetchGithubRepos(limit?: number): Promise<GithubRepo[]> {
       )
       .map((r) => ({
         name: r.name,
-        description: repoDescriptions[r.name.toLowerCase()] ?? r.description,
+        // Local overrides (both languages) are applied on the client — see
+        // `repoDescription` in data/projects.ts.
+        description: r.description,
         url: r.html_url,
         homepage: r.homepage,
         language: r.language,
