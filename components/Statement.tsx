@@ -123,39 +123,6 @@ export default function Statement() {
             </p>
           </Reveal>
 
-          {/* Interests — a quiet coda, not a section of its own */}
-          <Reveal delay={0.12} className="mt-8">
-            <div className="max-w-2xl border-t border-line pt-6">
-              <p className="kicker">{t.pullsMe}</p>
-              <p className="mt-3 leading-relaxed text-body">
-                {text.interests}
-              </p>
-              {/* The one that's personal, given room to read as such. */}
-              <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-accent/25 bg-accent-soft p-4 sm:gap-4 sm:p-5">
-                <span className="mt-0.5 text-accent" aria-hidden>
-                  <svg
-                    viewBox="0 0 16 16"
-                    className="h-5 w-5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.5}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M1.6 8.4h2.8l1.3-3.1 2.2 6 1.5-3.6 1 1.9h4" />
-                  </svg>
-                </span>
-                <span>
-                  <span className="block font-display text-[17px] font-semibold tracking-tight text-ink sm:text-lg">
-                    {t.wellness}
-                  </span>
-                  <span className="mt-1 block leading-relaxed text-body">
-                    {t.wellnessText}
-                  </span>
-                </span>
-              </div>
-            </div>
-          </Reveal>
         </div>
       </div>
     </section>

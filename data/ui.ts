@@ -34,10 +34,6 @@ const en = {
     communicator: "technology communicator",
     communicatorB: (n: string) =>
       `: ${n} people follow along on TikTok, where I make AI, data, and software engineering easy to understand for a general audience.`,
-    pullsMe: "What pulls me in",
-    wellness: "Wellness & health",
-    wellnessText:
-      "The idea of contributing to people's health from technology — prevention above all — genuinely excites me.",
   },
   experience: {
     kicker: "Experience",
@@ -142,10 +138,6 @@ const es: UI = {
     communicator: "divulgador de tecnología",
     communicatorB: (n: string) =>
       `: ${n} personas me siguen en TikTok, donde explico IA, datos e ingeniería de software de forma clara para cualquier público.`,
-    pullsMe: "Lo que me mueve",
-    wellness: "Bienestar y salud",
-    wellnessText:
-      "La idea de aportar a la salud de las personas desde la tecnología — la prevención, sobre todo — me entusiasma de verdad.",
   },
   experience: {
     kicker: "Experiencia",
